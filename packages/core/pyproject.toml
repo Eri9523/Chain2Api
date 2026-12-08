@@ -1,0 +1,10 @@
+[project]
+name = "chain2api-core"
+version = "0.1.0"
+description = "Shared domain models, ports and contract ABIs."
+requires-python = ">=3.12"
+dependencies = []
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

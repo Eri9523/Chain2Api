@@ -1,0 +1,10 @@
+{
+  "name": "@chain2api/core",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Language-neutral contracts shared by the API and the web app.",
+  "exports": {
+    "./openapi.json": "./src/chain2api_core/contracts/openapi.json",
+    "./abis/*.json": "./src/chain2api_core/contracts/abis/*.json"
+  }
+}
