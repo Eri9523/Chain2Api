@@ -1,0 +1,10 @@
+{
+  "name": "chain2api",
+  "private": true,
+  "workspaces": ["packages/core", "packages/web"],
+  "scripts": {
+    "dev": "npm run dev -w @chain2api/web",
+    "build": "npm run build -w @chain2api/web",
+    "test": "npm test -w @chain2api/web"
+  }
+}

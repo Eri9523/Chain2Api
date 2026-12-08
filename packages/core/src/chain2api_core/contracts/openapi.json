@@ -1,0 +1,318 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "FastAPI",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/tokens/": {
+      "get": {
+        "tags": [
+          "Tokens"
+        ],
+        "summary": "List Tokens",
+        "description": "List all configured tokens.",
+        "operationId": "list_tokens_tokens__get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/TokenInfo"
+                  },
+                  "type": "array",
+                  "title": "Response List Tokens Tokens  Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tokens/{symbol}/balance/{address}": {
+      "get": {
+        "tags": [
+          "Tokens"
+        ],
+        "summary": "Get Balance",
+        "description": "Get token balance for a specific address.",
+        "operationId": "get_balance_tokens__symbol__balance__address__get",
+        "parameters": [
+          {
+            "name": "symbol",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Token symbol (e.g., slp, axs)",
+              "title": "Symbol"
+            },
+            "description": "Token symbol (e.g., slp, axs)"
+          },
+          {
+            "name": "address",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Wallet address",
+              "title": "Address"
+            },
+            "description": "Wallet address"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TokenBalance"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tokens/{symbol}/price": {
+      "get": {
+        "tags": [
+          "Tokens"
+        ],
+        "summary": "Get Price",
+        "description": "Get current token price in USDC.",
+        "operationId": "get_price_tokens__symbol__price_get",
+        "parameters": [
+          {
+            "name": "symbol",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Token symbol (e.g., slp, axs)",
+              "title": "Symbol"
+            },
+            "description": "Token symbol (e.g., slp, axs)"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TokenPrice"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tokens/{symbol}/supply": {
+      "get": {
+        "tags": [
+          "Tokens"
+        ],
+        "summary": "Get Supply",
+        "description": "Get total supply of the token.",
+        "operationId": "get_supply_tokens__symbol__supply_get",
+        "parameters": [
+          {
+            "name": "symbol",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Token symbol (e.g., slp, axs)",
+              "title": "Symbol"
+            },
+            "description": "Token symbol (e.g., slp, axs)"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TokenSupply"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "TokenBalance": {
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "title": "Symbol"
+          },
+          "address": {
+            "type": "string",
+            "title": "Address"
+          },
+          "balance": {
+            "type": "number",
+            "title": "Balance"
+          }
+        },
+        "type": "object",
+        "required": [
+          "symbol",
+          "address",
+          "balance"
+        ],
+        "title": "TokenBalance"
+      },
+      "TokenInfo": {
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "title": "Symbol"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "address": {
+            "type": "string",
+            "title": "Address"
+          },
+          "decimals": {
+            "type": "integer",
+            "title": "Decimals"
+          }
+        },
+        "type": "object",
+        "required": [
+          "symbol",
+          "name",
+          "address",
+          "decimals"
+        ],
+        "title": "TokenInfo"
+      },
+      "TokenPrice": {
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "title": "Symbol"
+          },
+          "price_usdc": {
+            "type": "number",
+            "title": "Price Usdc"
+          }
+        },
+        "type": "object",
+        "required": [
+          "symbol",
+          "price_usdc"
+        ],
+        "title": "TokenPrice"
+      },
+      "TokenSupply": {
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "title": "Symbol"
+          },
+          "total_supply": {
+            "type": "number",
+            "title": "Total Supply"
+          }
+        },
+        "type": "object",
+        "required": [
+          "symbol",
+          "total_supply"
+        ],
+        "title": "TokenSupply"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}
